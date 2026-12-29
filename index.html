@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self' https://openrouter.ai; base-uri 'none'; form-action 'none'">
+<title>Set up Kordling</title>
+<link rel="icon" href="face.webp">
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #fff; color: #000; font: 600 17px/1.45 ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif; }
+  .face { display: block; width: 100%; height: 170px; object-fit: cover; border-bottom: 3px solid #000; }
+  main { max-width: 440px; margin: 0 auto; padding: 22px 18px 48px; }
+  h1 { font-size: 27px; line-height: 1.2; margin: 0 0 6px; }
+  p { margin: 0 0 16px; }
+  .soft { color: #555; font-size: 15px; font-weight: 500; }
+  fieldset { border: 0; margin: 22px 0 0; padding: 0; }
+  legend { font-size: 19px; padding: 0; margin-bottom: 10px; }
+  label.pick { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; margin-bottom: 8px; border: 2px solid #000; border-radius: 12px; cursor: pointer; }
+  label.pick:has(:checked) { background: #000; color: #fff; }
+  label.pick:has(:checked) small { color: #ddd; }
+  label.pick input { width: 20px; height: 20px; margin: 0; accent-color: #1366f0; }
+  label.pick small { display: block; color: #555; font-size: 14px; font-weight: 500; }
+  button { width: 100%; min-height: 54px; margin-top: 10px; border: 2px solid #000; border-radius: 14px; background: #1366f0; color: #fff; font: inherit; cursor: pointer; }
+  button:disabled { background: #777; cursor: default; }
+  input[type=password] { width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid #000; border-radius: 12px; font: 500 16px ui-monospace, monospace; }
+  :focus-visible { outline: 3px solid #1366f0; outline-offset: 3px; }
+  a { color: #0b4fc4; }
+  #problem { padding: 12px 14px; border: 2px solid #b3141a; border-radius: 12px; color: #b3141a; }
+</style>
+</head>
+<body>
+<img class="face" src="face.webp" alt="">
+<main>
+  <p id="problem" role="alert" hidden></p>
+  <section id="none" hidden><h1 data-t="noneTitle"></h1><p data-t="noneText"></p></section>
+  <section id="setup" hidden>
+    <h1 data-t="title"></h1>
+    <p data-t="intro"></p>
+    <fieldset id="brains">
+      <legend data-t="which"></legend>
+      <label class="pick"><input type="radio" name="brain" value="chatgpt" checked><span>ChatGPT</span></label>
+      <label class="pick"><input type="radio" name="brain" value="gemini"><span>Gemini</span></label>
+      <label class="pick"><input type="radio" name="brain" value="claude"><span>Claude</span></label>
+      <label class="pick"><input type="radio" name="brain" value="qwen"><span>Qwen</span></label>
+      <label class="pick"><input type="radio" name="brain" value="free"><span><span data-t="free"></span><small data-t="freeText"></small></span></label>
+      <label class="pick"><input type="radio" name="brain" value="gemini-key"><span><span data-t="own"></span><small data-t="ownText"></small></span></label>
+    </fieldset>
+    <div id="login">
+      <button id="openrouter" data-t="login"></button>
+      <p class="soft" data-t="loginText"></p>
+    </div>
+    <form id="paste" hidden>
+      <p><label for="key" data-t="paste"></label></p>
+      <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button data-t="send"></button>
+      <p class="soft"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" data-t="getKey"></a></p>
+    </form>
+  </section>
+  <section id="busy" hidden><h1 data-t="busy" role="status"></h1></section>
+  <section id="done" hidden><h1 data-t="doneTitle" role="status"></h1><p data-t="doneText"></p></section>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>
