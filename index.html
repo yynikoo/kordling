@@ -26,6 +26,9 @@
   button { width: 100%; min-height: 54px; margin-top: 10px; border: 2px solid #000; border-radius: 14px; background: #1366f0; color: #fff; font: inherit; cursor: pointer; }
   button:disabled { background: #777; cursor: default; }
   input[type=password] { width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid #000; border-radius: 12px; font: 500 16px ui-monospace, monospace; }
+  #letters { width: 100%; min-height: 68px; border: 2px solid #000; border-radius: 12px; font: 700 34px ui-monospace, monospace; letter-spacing: .3em; text-indent: .3em; text-align: center; text-transform: uppercase; }
+  #letters::placeholder { color: #bbb; }
+  .soft { margin-top: 14px; }
   :focus-visible { outline: 3px solid #1366f0; outline-offset: 3px; }
   a { color: #0b4fc4; }
   #problem { padding: 12px 14px; border: 2px solid #b3141a; border-radius: 12px; color: #b3141a; }
@@ -35,7 +38,12 @@
 <img class="face" src="face.webp" alt="">
 <main>
   <p id="problem" role="alert" hidden></p>
-  <section id="none" hidden><h1 data-t="noneTitle"></h1><p data-t="noneText"></p></section>
+  <form id="none" hidden>
+    <h1><label for="letters" data-t="noneTitle"></label></h1>
+    <p data-t="noneText"></p>
+    <input id="letters" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCDE" required>
+    <button data-t="open"></button>
+  </form>
   <section id="setup" hidden>
     <h1 data-t="title"></h1>
     <p data-t="intro"></p>
