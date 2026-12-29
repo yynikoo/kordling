@@ -5,12 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self' https://openrouter.ai; base-uri 'none'; form-action 'none'">
-<title>Set up Kordling</title>
+<title>Kordling</title>
 <link rel="icon" href="face.webp">
 <style>
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { margin: 0; background: #fff; color: #000; font: 600 17px/1.45 ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif; }
+  nav { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: #fff; border-bottom: 3px solid #000; }
+  nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; color: #000; text-decoration: none; white-space: nowrap; }
+  nav a[aria-current] { background: #000; color: #fff; }
+  nav .brand { gap: 10px; margin-right: auto; padding-left: 0; font-size: 21px; font-weight: 800; }
+  nav .brand img { width: 40px; height: 40px; object-fit: cover; border: 2px solid #000; border-radius: 11px; }
+  @media (max-width: 380px) { nav { padding: 8px 10px; gap: 2px; } nav a { padding: 0 9px; font-size: 15px; } nav .brand { gap: 7px; font-size: 18px; } }
+  #cards { list-style: none; margin: 18px 0 0; padding: 0; }
+  #cards a { display: block; padding: 14px 16px; margin-bottom: 10px; border: 2px solid #000; border-radius: 14px; color: #000; text-decoration: none; font-size: 19px; overflow-wrap: anywhere; }
+  #cards small { display: block; color: #555; font-size: 15px; font-weight: 500; }
+  .on::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: #18883d; }
+  .field { display: block; margin: 0 0 6px; }
+  select, #name { width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid #000; border-radius: 12px; background: #fff; color: #000; font: inherit; }
+  #saved { position: fixed; left: 50%; bottom: 16px; z-index: 1; width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 12px 18px; transform: translateX(-50%); border-radius: 14px; background: #000; color: #fff; }
+  button.plain { background: #fff; color: #000; }
+  button.away { margin-top: 34px; background: #fff; color: #b3141a; border-color: #b3141a; }
   .face { display: block; width: 100%; height: 170px; object-fit: cover; border-bottom: 3px solid #000; }
   main { max-width: 440px; margin: 0 auto; padding: 22px 18px 48px; }
   h1 { font-size: 27px; line-height: 1.2; margin: 0 0 6px; }
@@ -35,9 +50,19 @@
 </style>
 </head>
 <body>
+<nav>
+  <a class="brand" href="#"><img src="face.webp" alt="">Kordling</a>
+  <a href="#list" id="toList">My Kordlings</a>
+  <a href="#add" id="toAdd" data-t="add"></a>
+</nav>
 <img class="face" src="face.webp" alt="">
 <main>
   <p id="problem" role="alert" hidden></p>
+  <section id="list" hidden>
+    <h1>My Kordlings</h1>
+    <p id="empty" data-t="empty" hidden></p>
+    <ul id="cards"></ul>
+  </section>
   <form id="none" hidden>
     <h1><label for="letters" data-t="noneTitle"></label></h1>
     <p data-t="noneText"></p>
@@ -45,8 +70,9 @@
     <button data-t="open"></button>
   </form>
   <section id="setup" hidden>
-    <h1 data-t="title"></h1>
-    <p data-t="intro"></p>
+    <h1 id="title"></h1>
+    <p class="soft" id="about"></p>
+    <p id="saved" role="status" hidden></p>
     <fieldset id="brains">
       <legend data-t="which"></legend>
       <label class="pick"><input type="radio" name="brain" value="chatgpt" checked><span>ChatGPT</span></label>
@@ -57,7 +83,8 @@
       <label class="pick"><input type="radio" name="brain" value="gemini-key"><span><span data-t="own"></span><small data-t="ownText"></small></span></label>
     </fieldset>
     <div id="login">
-      <button id="openrouter" data-t="login"></button>
+      <button id="same" data-t="same" hidden></button>
+      <button id="openrouter"></button>
       <p class="soft" data-t="loginText"></p>
     </div>
     <form id="paste" hidden>
@@ -66,9 +93,22 @@
       <button data-t="send"></button>
       <p class="soft"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" data-t="getKey"></a></p>
     </form>
+    <fieldset id="sound" hidden>
+      <legend data-t="voice"></legend>
+      <label class="pick"><input type="checkbox" id="speaks"><span data-t="speaks"></span></label>
+      <label class="field" for="who" data-t="who"></label>
+      <select id="who"></select>
+    </fieldset>
+    <form id="rename">
+      <fieldset>
+        <legend><label for="name" data-t="name"></label></legend>
+        <input id="name" type="text" maxlength="24" autocomplete="off" required>
+        <button class="plain" data-t="rename"></button>
+      </fieldset>
+    </form>
+    <button class="away" id="forget" data-t="forget"></button>
   </section>
   <section id="busy" hidden><h1 data-t="busy" role="status"></h1></section>
-  <section id="done" hidden><h1 data-t="doneTitle" role="status"></h1><p data-t="doneText"></p></section>
 </main>
 <script src="setup.js"></script>
 </body>
