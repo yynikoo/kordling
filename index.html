@@ -22,7 +22,12 @@
   #cards small { display: block; color: #555; font-size: 15px; font-weight: 500; }
   .on::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: #18883d; }
   .field { display: block; margin: 0 0 6px; }
-  select, #name { width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid #000; border-radius: 12px; background: #fff; color: #000; font: inherit; }
+  #tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; margin: 14px 0 0; }
+  #tiles div { padding: 10px 12px; border: 2px solid #000; border-radius: 14px; }
+  #tiles dt { color: #555; font-size: 14px; font-weight: 500; }
+  #tiles dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+  #models { margin-bottom: 6px; }
+  select, #name, #newName { width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid #000; border-radius: 12px; background: #fff; color: #000; font: inherit; }
   #saved { position: fixed; left: 50%; bottom: 16px; z-index: 1; width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 12px 18px; transform: translateX(-50%); border-radius: 14px; background: #000; color: #fff; }
   button.plain { background: #fff; color: #000; }
   button.away { margin-top: 34px; background: #fff; color: #b3141a; border-color: #b3141a; }
@@ -69,9 +74,42 @@
     <input id="letters" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCDE" required>
     <button data-t="open"></button>
   </form>
+  <form id="steps" hidden>
+    <p class="soft" id="count"></p>
+    <section id="step1">
+      <h1><label for="apiKey" data-t="keyTitle"></label></h1>
+      <p data-t="keyText"></p>
+      <p id="keep" hidden></p>
+      <input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="soft"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" data-t="getKey"></a></p>
+      <div id="models" hidden>
+        <label class="field" for="model" data-t="which"></label>
+        <select id="model">
+          <option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option><option value="claude">Claude</option><option value="qwen">Qwen</option><option value="free" data-t="free"></option>
+        </select>
+      </div>
+      <button type="button" class="plain" id="signIn" data-t="login"></button>
+    </section>
+    <section id="step2" hidden>
+      <h1><label for="newName" data-t="nameTitle"></label></h1>
+      <p data-t="nameText"></p>
+      <input id="newName" type="text" maxlength="24" autocomplete="off">
+    </section>
+    <section id="step3" hidden>
+      <h1 data-t="voiceTitle"></h1>
+      <p id="voiceWait" data-t="waiting"></p>
+      <div id="voices"></div>
+    </section>
+    <button id="next"></button>
+    <button type="button" class="plain" id="back" data-t="back"></button>
+  </form>
   <section id="setup" hidden>
     <h1 id="title"></h1>
-    <p class="soft" id="about"></p>
+    <dl id="tiles">
+      <div><dt data-t="status"></dt><dd id="tileOn"></dd></div>
+      <div><dt data-t="ai"></dt><dd id="tileAi"></dd></div>
+      <div><dt data-t="voice"></dt><dd id="tileVoice"></dd></div>
+    </dl>
     <p id="saved" role="status" hidden></p>
     <fieldset id="brains">
       <legend data-t="which"></legend>
